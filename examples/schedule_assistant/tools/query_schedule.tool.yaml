@@ -1,0 +1,30 @@
+type: tool
+name: query_schedule
+description: >-
+  Queries schedule items from the local JSON calendar store.
+  Supports lookup by id and simple filtering by title, source, and time range.
+input_schema:
+  type: object
+  properties:
+    schedule_id:
+      type: string
+      description: Optional exact schedule id lookup.
+    title:
+      type: string
+      description: Optional title keyword match.
+    source:
+      type: string
+      description: Optional exact source match.
+    start_time_from:
+      type: string
+      description: Optional lower bound of start_time in ISO 8601 string format.
+    start_time_to:
+      type: string
+      description: Optional upper bound of start_time in ISO 8601 string format.
+    limit:
+      type: integer
+      description: Maximum number of returned schedules.
+      minimum: 1
+      default: 20
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

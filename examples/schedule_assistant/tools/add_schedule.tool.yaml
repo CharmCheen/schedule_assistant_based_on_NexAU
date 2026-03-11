@@ -1,0 +1,29 @@
+type: tool
+name: add_schedule
+description: >-
+  Adds a new schedule item into the local JSON calendar store.
+  Use this when the user wants to create a new personal schedule entry.
+input_schema:
+  type: object
+  properties:
+    title:
+      type: string
+      description: The title of the schedule.
+    start_time:
+      type: string
+      description: Start time in ISO 8601 string format.
+    end_time:
+      type: string
+      description: End time in ISO 8601 string format.
+    description:
+      type: string
+      description: Optional detailed description.
+    source:
+      type: string
+      description: Optional source tag, such as manual or markdown.
+  required:
+    - title
+    - start_time
+    - end_time
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

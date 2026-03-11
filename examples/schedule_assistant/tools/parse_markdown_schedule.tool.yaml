@@ -1,0 +1,16 @@
+type: tool
+name: parse_markdown_schedule
+description: >-
+  Extracts candidate schedule items from markdown text using simple rule-based parsing.
+  It is suitable for prototype note parsing and returns structured candidates for later review.
+input_schema:
+  type: object
+  properties:
+    markdown_content:
+      type: string
+      description: The markdown content to parse. Can be empty if file_path is provided.
+    file_path:
+      type: string
+      description: Optional source markdown file path.
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

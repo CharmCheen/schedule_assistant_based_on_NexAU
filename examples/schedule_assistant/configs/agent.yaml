@@ -1,0 +1,33 @@
+type: agent
+name: schedule_assistant
+description: A minimal personal schedule assistant built on NexAU.
+system_prompt: ../prompts/system_prompt.md
+system_prompt_type: file
+tool_call_mode: openai
+max_iterations: 8
+max_context_tokens: 32000
+
+llm_config:
+  model: ${env.LLM_MODEL}
+  base_url: ${env.LLM_BASE_URL}
+  api_key: ${env.LLM_API_KEY}
+  api_type: ${env.LLM_API_TYPE}
+  temperature: 0.2
+  max_tokens: 2048
+  stream: false
+
+tools:
+  - name: add_schedule
+    yaml_path: ../tools/add_schedule.tool.yaml
+    binding: schedule_assistant.tools.schedule_tools:add_schedule
+  - name: update_schedule
+    yaml_path: ../tools/update_schedule.tool.yaml
+    binding: schedule_assistant.tools.schedule_tools:update_schedule
+  - name: query_schedule
+    yaml_path: ../tools/query_schedule.tool.yaml
+    binding: schedule_assistant.tools.schedule_tools:query_schedule
+  - name: parse_markdown_schedule
+    yaml_path: ../tools/parse_markdown_schedule.tool.yaml
+    binding: schedule_assistant.tools.schedule_tools:parse_markdown_schedule
+skills: []
+tracers: []

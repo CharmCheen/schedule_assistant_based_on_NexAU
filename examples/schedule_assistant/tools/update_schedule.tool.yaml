@@ -1,0 +1,30 @@
+type: tool
+name: update_schedule
+description: >-
+  Updates an existing schedule item in the local JSON calendar store by id.
+  Use this when the user wants to modify an existing schedule entry.
+input_schema:
+  type: object
+  properties:
+    schedule_id:
+      type: string
+      description: The unique id of the schedule to update.
+    title:
+      type: string
+      description: Updated title.
+    start_time:
+      type: string
+      description: Updated start time in ISO 8601 string format.
+    end_time:
+      type: string
+      description: Updated end time in ISO 8601 string format.
+    description:
+      type: string
+      description: Updated description.
+    source:
+      type: string
+      description: Updated source tag.
+  required:
+    - schedule_id
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#
